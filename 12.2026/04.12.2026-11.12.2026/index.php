@@ -43,7 +43,6 @@
 //                    <input type='submit' value='usun'>
 //                    </form></td>";
             echo "</tr>";
-
         }
     ?>
 </table>
