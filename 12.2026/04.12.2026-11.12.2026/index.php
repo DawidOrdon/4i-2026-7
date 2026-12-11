@@ -21,7 +21,7 @@
             <td><input type="text" name="nazwa" id="nazwa" value="Drukarki"></td>
         </tr>
         <tr>
-            <td colspan="2"><input type="submit" value="doaj" style="width: 100%;"></td>
+            <td colspan="2"><input type="submit" value="dodaj" style="width: 100%;"></td>
         </tr>
     </table>
 </form>
@@ -37,6 +37,7 @@
             echo "<td>" . $row->id . "</td>";
             echo "<td>" . $row->nazwa . "</td>";
             echo "<td> <a href='./del_category.php?id={$row->id}'><button>Usuń</button></a></td>";
+            echo "<td> <a href='./edit_category.php?id={$row->id}'><button>Edytuj</button></a></td>";
 //            echo "<td><form action='del_category.php' method='post'>
 //                    <input type='hidden' name='id' value='{$row->id}'>
 //                    <input type='submit' value='usun'>
@@ -46,5 +47,12 @@
         }
     ?>
 </table>
+<?php
+    session_start();
+    if(isset($_SESSION['error'])){
+        echo"<p style='color:red'>{$_SESSION['error']}</p>";
+        unset($_SESSION['error']);
+    }
+?>
 </body>
 </html>
