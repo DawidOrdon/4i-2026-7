@@ -20,7 +20,7 @@
         $imie = "%";
     }
     $db = new mysqli("localhost", "root", "", "poradnia");
-    $sql="SELECT * FROM pacjenci where imie like ?";
+    $sql="SELECT * FROM pacjenci where imie like ?"; 
     $stmt = $db->prepare($sql);
     $stmt->bind_param("s", $imie);
     $stmt->execute();
